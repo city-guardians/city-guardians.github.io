@@ -48,7 +48,20 @@ var stories = [
   { n: 15, t: 'الخارقون: اختبار القائد', b: 'الأشرار اتجمعوا ومسكوا حموزي القائد... دلوقتي دور التلاتة الصغيرين يثبتوا إن القائد قلب وفكرة!', note: 'القائد عنده فكرة وقلب!', word: 'تشاااك!', c: ORG, hero: 'hamoza', hname: 'الفريق',
     q: 'مين اللي أنقذ حموزي القائد؟', a: ['التلاتة الصغيرين لوحدهم', 'البارون', 'الشرطة'], ok: 0 },
   { n: 16, t: 'سيد الزمن', pages: 7, cover: '/assets/c16.jpg', b: 'مستر تيك توك لعب في الوقت والمدينة اتجننت! الخارقون الأربعة بيقابلوا بطل جديد غامض اسمه يودا... بس مين هو؟', note: 'الأبطال مش لوحدهم أبدًا!', word: 'تيك توك!', c: '#d9a521', hero: 'yoda', hname: 'يودا',
-    q: 'مين الأبطال اللي يودا بيحرس بوابتهم؟', a: ['أبطال تانيين في أزمنة تانية', 'ديناصورات', 'رواد فضاء'], ok: 0 }
+    q: 'مين الأبطال اللي يودا بيحرس بوابتهم؟', a: ['أبطال تانيين في أزمنة تانية', 'ديناصورات', 'رواد فضاء'], ok: 0 },
+  { n: 17, t: 'اللعب مع الزمن', pages: 8, b: 'سينو بيلعب بحاجة ممنوعة في أوضة يودا... والزمن بيتكسر! لازم يودا يصلح اللي حصل.', note: 'يودا بيصلح الغلطة بنفسه!', word: 'زززز!', c: '#d9a521', hero: 'yoda', hname: 'يودا',
+    q: 'يودا قرر يعمل إيه بعد ما الحبات طلعت بره؟', a: ['يرجّعهم بنفسه', 'ينام', 'يهرب'], ok: 0 },
+  { n: 18, t: 'حمزة والجبل', pages: 8, b: 'جبل بيتحرك والمطر جامد! حمزة الصغير بيتعلم إن العقل أقوى من القوة.', note: 'مش محتاج تكون خارق عشان تبقى بطل!', word: 'كرررك!', c: GRN, hero: 'hamoza', hname: 'حموزي',
+    q: 'إيه اللي أنقذ القرية؟', a: ['التفكير والشغل بالعقل', 'قوة خارقة', 'الحظ'], ok: 0 },
+  { n: 19, t: 'نوح وبحر الضباب', pages: 8, b: 'ضباب أبيض غطّى البحر! الكابتن نوح بيعلّم نونو أهم قواعد البحر.', note: 'سترة النجاة أول قاعدة!', word: 'سبلاش!', c: BLUE, hero: 'nono', hname: 'نونو',
+    q: 'إيه أول قاعدة في البحر؟', a: ['سترة النجاة', 'الأكل', 'النوم'], ok: 0 },
+  { n: 20, t: 'تميم وعصابة الأقنعة', pages: 8, b: 'عصابة الأقنعة سرقت «قلب النيل» من المتحف! الظابط تميم بيعلّم تيمو إن التفكير بيسبق الجري.', note: 'الصبر كمان سرعة!', word: 'استسلموا!', c: '#f2a20c', hero: 'timo', hname: 'تيمو',
+    q: 'إيه اللي دلّهم على مكان العصابة؟', a: ['رملة حمرا', 'خريطة', 'تليفون'], ok: 0 },
+  { n: 21, t: 'ياسين والعاصفة', pages: 8, b: 'عاصفة قوية قدام الطيارة! الكابتن ياسين بيعلّم سينو يفضل هادي.', note: 'الطيارة بتطير بالهدوء!', word: 'كراااك!', c: RED, hero: 'sino', hname: 'سوبر سينو',
+    q: 'الكابتن ياسين قال إن الطيارة بتطير إزاي؟', a: ['بالهدوء', 'بالجري', 'بالصويت'], ok: 0 },
+  { n: 22, t: 'شفرة چو', pages: 9, b: 'يودا بيقابل چو ويعرف سر الأبواب بين العوالم... والأبطال بيرجعوا أبطال أكتر من الأول!', note: 'لسه فيه باب كمان!', word: 'فووووش!', c: '#d9a521', hero: 'yoda', hname: 'يودا',
+    q: 'إيه المفتاح اللي بيفتح باب كل عالم؟', a: ['يوم ميلاد صاحبه', 'كلمة سر', 'ساعة قديمة'], ok: 0 }
+
 ];
 var CHARS = {
   sino: { n: 'سوبر سينو', img: 'sino' }, timo: { n: 'تيمو', img: 'timo' }, nono: { n: 'نونو', img: 'nono' }, hamoza: { n: 'حموزي', img: 'hamoza' },
@@ -61,7 +74,8 @@ var CHARS = {
 var TEAM = ['sino', 'timo', 'nono', 'hamoza'];
 var STORY_CHARS = { 1: ['sino', 'mega'], 2: ['timo', 'frost'], 3: ['nono', 'dragon'], 4: ['hamoza', 'nono', 'baron'], 5: TEAM.concat(['baron', 'frost', 'dragon']),
   6: ['sino', 'magnet'], 7: ['sino', 'dino', 'dinomama'], 8: ['sino', 'bubble'], 9: TEAM.concat(['puppy']), 10: ['timo', 'fog', 'driver', 'kids'], 11: ['nono', 'shanab', 'pirates', 'dolphin', 'turtles'],
-  12: ['hamoza', 'sandking', 'girl'], 13: TEAM.concat(['zemblek', 'toys']), 14: TEAM.concat(['bibo', 'biboFam']), 15: TEAM.concat(['baron', 'frost', 'magnet']), 16: TEAM.concat(['yoda', 'ticktock']) };
+  12: ['hamoza', 'sandking', 'girl'], 13: TEAM.concat(['zemblek', 'toys']), 14: TEAM.concat(['bibo', 'biboFam']), 15: TEAM.concat(['baron', 'frost', 'magnet']), 16: TEAM.concat(['yoda', 'ticktock']),
+  17: TEAM.concat(['yoda']), 18: ['hamoza', 'yoda'], 19: ['nono'], 20: ['timo'], 21: ['sino'], 22: TEAM.concat(['yoda']) };
 stories.forEach(function (s) { s.chars = s.chars || STORY_CHARS[s.n] || []; });
 var normAr = function (s) { return String(s || '').toLowerCase().replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[-\s]+/g, ' ').trim(); };
 var heroes = [
@@ -161,7 +175,7 @@ var state = {
   picks: store.get('picks', {})
 }
 /* team stories: sticker shows a random hero, fixed per user after first pick */
-var TEAM_STORIES = [5, 13, 14, 15], TEAM_HEROES = ['sino', 'timo', 'nono', 'hamoza'];
+var TEAM_STORIES = [5, 13, 14, 15, 17, 22], TEAM_HEROES = ['sino', 'timo', 'nono', 'hamoza'];
 function stickerHero(s) {
   if (TEAM_STORIES.indexOf(s.n) < 0) return s.hero;
   var p = state.picks[s.n];
