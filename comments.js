@@ -63,7 +63,7 @@ function sectionHTML(topic, title, sub) {
         '<input class="field" id="cmt-name" maxlength="40" placeholder="اسمك (مش لازم)" autocomplete="off">' +
         '<textarea class="field" id="cmt-body" maxlength="500" rows="3" placeholder="اكتب تعليقك هنا..." required></textarea>' +
         '<button type="submit" class="btn big" id="cmt-send">ابعت التعليق 💬</button>' +
-        '<p class="cmts-note">تعليقك بيتراجع الأول وبعدين بينشر للكل. <button type="button" class="cmt-gear" id="cmt-gear" aria-label="إدارة التعليقات" title="إدارة التعليقات">⚙</button></p>' +
+        '<p class="cmts-note">تعليقك هيظهر فورًا، وممنوع الروابط أو الكلام الطويل. <button type="button" class="cmt-gear" id="cmt-gear" aria-label="إدارة التعليقات" title="إدارة التعليقات">⚙</button></p>' +
         '<p class="cmts-msg" id="cmts-msg"></p>' +
       '</form>' +
       '<div class="cmts-admin">' +
@@ -96,8 +96,9 @@ function initSection(sec) {
     if (!online) { msg.textContent = 'مفيش نت... جرّب تاني لما النت يرجع.'; return; }
     var btn = sec.querySelector('#cmt-send'); btn.disabled = true; msg.textContent = 'بنبعت...';
     api.add(topic, name, body).then(function () {
-      msg.textContent = 'وصل! تعليقك هيظهر بعد المراجعة ✅';
+      msg.textContent = 'وصل! تعليقك ظهر على طول ✅';
       sec.querySelector('#cmt-body').value = '';
+      load();
     }).catch(function (err) {
       msg.textContent = (err && err.status === 401) ? 'التعليق مرفوض: ممنوع روابط أو كلام طويل أوي.' : 'حصلت مشكلة... جرّب تاني.';
     }).then(function () { btn.disabled = false; });
