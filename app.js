@@ -70,7 +70,17 @@ var stories = [
   { n: 26, t: 'سينو ومستر عطسة', pages: 8, b: 'مستر عطسة بيعطس فيقلب السوق كله فوق تحت! سينو لازم يلاقي حل قبل ما العطسة تكبّر المدينة.', note: 'العطسة محتاجة منديل!', word: 'ماااتشووو!', c: RED, hero: 'sino', hname: 'سوبر سينو',
     q: 'سينو وقّف عطسة مستر عطسة بإيه؟', a: ['بالمنديل', 'بالمية', 'بالصوت'], ok: 0 },
   { n: 27, t: 'القوى اتبدلت!', pages: 8, b: 'دكتور لخبطة بدّل قوى الأربعة بفقاعة! كل واحد بقى عنده قوة التاني... ومحدش عارف يستخدمها.', note: 'قوة صاحبك... مش سهلة!', word: 'بلوب!', c: ORG, hero: 'hamoza', hname: 'الفريق',
-    q: 'دكتور لخبطة بدّل القوى بإيه؟', a: ['بعصاية', 'بمغناطيس', 'بمسدس الفقاعات'], ok: 2 }
+    q: 'دكتور لخبطة بدّل القوى بإيه؟', a: ['بعصاية', 'بمغناطيس', 'بمسدس الفقاعات'], ok: 2 },
+  { n: 28, t: 'حموزي وملكة الدبان', pages: 8, b: 'في عيد ميلاد حموزي، ملكة الدبان وجيشها هجموا على الأكل كله! حموزي لقى طريقة تبعّدهم من غير خناقة.', note: 'الورد أحلى من الخناقة!', word: 'ززززز!', c: GRN, hero: 'hamoza', hname: 'حموزي',
+    q: 'حموزي بعّد الدبان عن الأكل بإيه؟', a: ['بالورد', 'بالمية', 'بالصوت'], ok: 0 },
+  { n: 29, t: 'نونو والغواصة المسروقة', pages: 8, b: 'غواصة العلماء اختفت في نص الليل! نونو غطس ورا الحرامي، ومعاه أصحابه في البحر: دلفين وسلاحف وأخطبوط.', note: 'البحر فيه أصحاب كتير!', word: 'سسسسبلاش!', c: BLUE, hero: 'nono', hname: 'نونو',
+    q: 'مين اللي سرق غواصة العلماء؟', a: ['القرصان شنب', 'الدلفين', 'العلماء'], ok: 0 },
+  { n: 30, t: 'تيمو والبرق الأسود', pages: 8, b: 'ساحر المرايا طلّع من المراية تيمو تاني... أسرع وأشرس، وبيعمل مشاكل باسم تيمو! إزاي تيمو الحقيقي يوقفه؟', note: 'اعمل الصح... والناس هتعرفك!', word: 'فلااااش!', c: '#f2a20c', hero: 'timo', hname: 'تيمو',
+    q: 'تيمو غلّب تيمو الأسود إزاي؟', a: ['خلّاه يجري وراه جوه المراية', 'ضربه بالقوة', 'نادى البوليس'], ok: 0 },
+  { n: 31, t: 'سينو وقراصنة السما', pages: 8, b: 'قراصنة السما خطفوا طيّارات الورق وبرج الساعة! سينو طار وراهم، ووقفهم بشوالات مخدات وحبلة مرساة.', note: 'أصغر بطل... أكبر شجاعة!', word: 'فووووش!', c: RED, hero: 'sino', hname: 'سوبر سينو',
+    q: 'سينو وقّف سفينة القراصنة إزاي؟', a: ['شد حبل المرساة', 'خبّى السفينة', 'كسّر الشراع'], ok: 0 },
+  { n: 32, t: 'الأربعة ضد حرامي الأحلام', pages: 8, b: 'حرامي الأحلام بيسرق أحلام الأطفال ويحطها في برطمانات! الأربعة ناموا ودخلوا عالم الأحلام... وهناك قوتهم كبرت.', note: 'حلمك ملكك... متسيبوش لحد!', word: 'زززززز...', c: ORG, hero: 'hamoza', hname: 'الفريق',
+    q: 'قوة الأربعة جوه عالم الأحلام كانت إيه؟', a: ['كبرت أوي', 'ضعفت', 'اختفت'], ok: 0 }
 
 ];
 var CHARS = {
@@ -79,14 +89,15 @@ var CHARS = {
   yoda: { n: 'يودا' }, ticktock: { n: 'مستر تيك توك' }, magnet: { n: 'مستر مغناطيس' }, bubble: { n: 'ملكة الفقاعات' }, fog: { n: 'كابتن ضباب' }, dino: { n: 'دينو' }, dinomama: { n: 'ماما ديناصور' }, puppy: { n: 'الكلب الصغير' },
   driver: { n: 'سواق الأتوبيس' }, kids: { n: 'أطفال المدرسة' }, shanab: { n: 'القبطان شنب' }, pirates: { n: 'القراصنة والببغاء' }, dolphin: { n: 'الدلفين' }, turtles: { n: 'السلاحف' },
   sandking: { n: 'ملك الرمل' }, girl: { n: 'بنت القرية' }, zemblek: { n: 'عم زمبلك' }, toys: { n: 'جيش اللعب' }, bibo: { n: 'بيبو' }, biboFam: { n: 'أهل بيبو' },
-  worm: { n: 'الدودة العملاقة' }, witch: { n: 'الساحرة الناشفة' }, cat: { n: 'القطة' }, flash: { n: 'الفأر فلاش' }, sneeze: { n: 'مستر عطسة' }, drmix: { n: 'دكتور لخبطة' }
+  worm: { n: 'الدودة العملاقة' }, witch: { n: 'الساحرة الناشفة' }, cat: { n: 'القطة' }, flash: { n: 'الفأر فلاش' }, sneeze: { n: 'مستر عطسة' }, drmix: { n: 'دكتور لخبطة' }, flies: { n: 'ملكة الدبان' }, octopus: { n: 'الأخطبوط' }, scientists: { n: 'العلماء' }, mirror: { n: 'ساحر المرايا' }, ghayma: { n: 'الكابتن غيمة' }, dreamer: { n: 'حرامي الأحلام' }
   /* only the 4 heroes get filter chips; other names are searchable via the search box */
 };
 var TEAM = ['sino', 'timo', 'nono', 'hamoza'];
 var STORY_CHARS = { 1: ['sino', 'mega'], 2: ['timo', 'frost'], 3: ['nono', 'dragon'], 4: ['hamoza', 'nono', 'baron'], 5: TEAM.concat(['baron', 'frost', 'dragon']),
   6: ['sino', 'magnet'], 7: ['sino', 'dino', 'dinomama'], 8: ['sino', 'bubble'], 9: TEAM.concat(['puppy']), 10: ['timo', 'fog', 'driver', 'kids'], 11: ['nono', 'shanab', 'pirates', 'dolphin', 'turtles'],
   12: ['hamoza', 'sandking', 'girl'], 13: TEAM.concat(['zemblek', 'toys']), 14: TEAM.concat(['bibo', 'biboFam']), 15: TEAM.concat(['baron', 'frost', 'magnet']), 16: TEAM.concat(['yoda', 'ticktock']),
-  17: TEAM.concat(['yoda']), 18: ['hamoza', 'yoda'], 19: ['nono'], 20: ['timo'], 21: ['sino'], 22: TEAM.concat(['yoda']), 23: ['hamoza', 'worm'], 24: ['nono', 'witch', 'cat'], 25: ['timo', 'flash'], 26: ['sino', 'sneeze'], 27: TEAM.concat(['drmix']) };
+  17: TEAM.concat(['yoda']), 18: ['hamoza', 'yoda'], 19: ['nono'], 20: ['timo'], 21: ['sino'], 22: TEAM.concat(['yoda']), 23: ['hamoza', 'worm'], 24: ['nono', 'witch', 'cat'], 25: ['timo', 'flash'], 26: ['sino', 'sneeze'], 27: TEAM.concat(['drmix']),
+  28: ['hamoza', 'flies'], 29: ['nono', 'shanab', 'dolphin', 'turtles', 'octopus', 'scientists'], 30: ['timo', 'mirror'], 31: ['sino', 'ghayma', 'pirates'], 32: TEAM.concat(['dreamer']) };
 stories.forEach(function (s) { s.chars = s.chars || STORY_CHARS[s.n] || []; });
 var normAr = function (s) { return String(s || '').toLowerCase().replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[-\s]+/g, ' ').trim(); };
 var heroes = [
