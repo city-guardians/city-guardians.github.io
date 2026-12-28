@@ -14,6 +14,19 @@ var store = {
   set: function (k, v) { mem[k] = v; try { window.localStorage.setItem('kh.' + k, JSON.stringify(v)); } catch (e) {} }
 };
 
+/* ---------- comic sound words ---------- */
+function wordSound(w) {
+  w = String(w || '');
+  if (w.indexOf('بلو') >= 0 || w.indexOf('بلوب') >= 0 || w.indexOf('يابودج') >= 0) return 'pop';
+  if (w.indexOf('بوم') >= 0) return 'boom';
+  if (w.indexOf('كراش') >= 0 || w.indexOf('كراك') >= 0 || w.indexOf('كرررك') >= 0 || w.indexOf('تشاااك') >= 0 || w.indexOf('درررااا') >= 0) return 'crash';
+  if (w.indexOf('سبلاش') >= 0 || w.indexOf('سبالااش') >= 0 || w.indexOf('فلااااش') >= 0) return 'splash';
+  if (w.indexOf('زوو') >= 0 || w.indexOf('ووووش') >= 0 || w.indexOf('فوو') >= 0 || w.indexOf('زززز') >= 0) return 'whoosh';
+  if (w.indexOf('تيك') >= 0) return 'tick';
+  if (w.indexOf('دووووينج') >= 0) return 'boing';
+  return 'whoosh';
+}
+
 /* ---------- tiny Web Audio sounds (no files) ---------- */
 var AC = null;
 function acGet() {
@@ -35,6 +48,47 @@ function sfx(kind) {
       g = ac.createGain();
       g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
       src.connect(bp); bp.connect(g); g.connect(ac.destination); src.start(t); src.stop(t + dur + 0.03);
+      return;
+    }
+    if (kind === 'noise' || kind === 'boom' || kind === 'splash' || kind === 'whoosh' || kind === 'crash') {
+      var d2 = kind === 'splash' ? 0.34 : (kind === 'boom' || kind === 'crash' ? 0.42 : 0.26);
+      var n = Math.ceil(ac.sampleRate * d2), b2 = ac.createBuffer(1, n, ac.sampleRate), ch = b2.getChannelData(0);
+      for (var j = 0; j < n; j++) { var x = j / n; ch[j] = (Math.random() * 2 - 1) * Math.pow(1 - x, kind === 'whoosh' ? 1.2 : 2.6); }
+      var src2 = ac.createBufferSource(); src2.buffer = b2;
+      var f2 = ac.createBiquadFilter();
+      if (kind === 'splash') { f2.type = 'lowpass'; f2.frequency.setValueAtTime(2600, t); f2.frequency.exponentialRampToValueAtTime(600, t + d2); }
+      else if (kind === 'whoosh') { f2.type = 'bandpass'; f2.Q.value = 1.1; f2.frequency.setValueAtTime(500, t); f2.frequency.exponentialRampToValueAtTime(3200, t + d2); }
+      else { f2.type = 'lowpass'; f2.frequency.setValueAtTime(kind === 'boom' ? 420 : 900, t); f2.frequency.exponentialRampToValueAtTime(120, t + d2); }
+      var g2 = ac.createGain();
+      g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(kind === 'boom' || kind === 'crash' ? 0.09 : 0.06, t + 0.012); g2.gain.exponentialRampToValueAtTime(0.0001, t + d2);
+      src2.connect(f2); f2.connect(g2); g2.connect(ac.destination); src2.start(t); src2.stop(t + d2 + 0.02);
+      if (kind === 'boom' || kind === 'crash') {
+        var ob = ac.createOscillator(), gb = ac.createGain(); ob.type = 'sine';
+        ob.frequency.setValueAtTime(140, t); ob.frequency.exponentialRampToValueAtTime(46, t + 0.3);
+        gb.gain.setValueAtTime(0.0001, t); gb.gain.exponentialRampToValueAtTime(0.085, t + 0.02); gb.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+        ob.connect(gb); gb.connect(ac.destination); ob.start(t); ob.stop(t + 0.36);
+      }
+      return;
+    }
+    if (kind === 'pop') {
+      o = ac.createOscillator(); g = ac.createGain(); o.type = 'sine';
+      o.frequency.setValueAtTime(340, t); o.frequency.exponentialRampToValueAtTime(950, t + 0.09);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.07, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.14); return;
+    }
+    if (kind === 'boing') {
+      o = ac.createOscillator(); g = ac.createGain(); o.type = 'triangle';
+      o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(680, t + 0.1); o.frequency.exponentialRampToValueAtTime(300, t + 0.24);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.06, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.3); return;
+    }
+    if (kind === 'tick') {
+      for (var ti = 0; ti < 2; ti++) {
+        var ot = ac.createOscillator(), gt = ac.createGain(), tt = t + ti * 0.16;
+        ot.type = 'square'; ot.frequency.setValueAtTime(1400, tt);
+        gt.gain.setValueAtTime(0.0001, tt); gt.gain.exponentialRampToValueAtTime(0.035, tt + 0.004); gt.gain.exponentialRampToValueAtTime(0.0001, tt + 0.05);
+        ot.connect(gt); gt.connect(ac.destination); ot.start(tt); ot.stop(tt + 0.06);
+      }
       return;
     }
     o = ac.createOscillator(); g = ac.createGain(); o.type = 'sine';
@@ -578,7 +632,8 @@ function readerHTML(n) {
 function initReader(n) {
   var s = stories[n - 1], NP = s.pages || 6, car = $('#car'), slides = $$('.slide', car), active = 0;
   var tvOn = false, tvBtn = $('#tvbtn'), tvNum = null, tvChips = null, tvFsBtn = null, tvExit = null;
-  var tvProg = null, tvBar = null, tvZoomBtn = null, tvNightBtn = null, tvAutoBtn = null;
+  var tvProg = null, tvBar = null, tvStrip = null, tvRow = null, tvZoomBtn = null, tvNightBtn = null, tvAutoBtn = null;
+  var stripOn = false, stripIdx = 0, cuePage = -1, cueAt = 0;
   var zoomOn = false, zx = 0, zy = 0, autoOn = false, autoTimer = null;
   state.last = n; save('last');
   function set(i) {
@@ -590,7 +645,7 @@ function initReader(n) {
     $('#prev').disabled = i === 0; $('#next').disabled = i === NP;
     var nx = slides[i + 1]; if (nx) { var im = $('img', nx); if (im) { im.loading = 'eager'; var pre = new Image(); pre.src = im.src; } }
   }
-  function goTo(i) { i = Math.max(0, Math.min(NP, i)); if (i !== active) sfx('page'); if (tvOn) { set(i); tvPaint(i); tvPreload(i); return; } slides[i].scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); set(i); }
+  function goTo(i) { var from = active; i = Math.max(0, Math.min(NP, i)); if (i !== active) sfx('page'); if (tvOn) { set(i); tvPaint(i); tvPreload(i); tvCue(from, i); return; } slides[i].scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); set(i); }
   var raf = 0;
   car.addEventListener('scroll', function () {
     cancelAnimationFrame(raf); raf = requestAnimationFrame(function () {
@@ -623,7 +678,22 @@ function initReader(n) {
     }
   }
   function tvPaint(i) { if (tvNum) tvNum.textContent = i < NP ? ar(i + 1) + ' / ' + ar(NP) : 'النهاية'; }
-  function tvProgPaint(i) { if (tvProg) tvProg.style.width = Math.round(((i + 1) / (NP + 1)) * 100) + '%'; }
+  function tvProgPaint(i) { if (tvProg) tvProg.style.width = Math.round(((i + 1) / (NP + 1)) * 100) + '%'; tvStripPaint(i); }
+  function tvStripPaint(i) {
+    if (!tvStrip) return;
+    var ths = $$('.tvth', tvStrip);
+    ths.forEach(function (el, k) { el.classList.toggle('on', k === i); el.classList.toggle('f', stripOn && k === stripIdx); });
+    if (stripOn && ths[stripIdx]) { try { ths[stripIdx].scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduced() ? 'auto' : 'smooth' }); } catch (e) {} }
+  }
+  function tvCue(from, to) {
+    if (!tvOn) return;
+    if (Math.abs(to - from) !== 1) return;
+    var now = Date.now(); if (now - cueAt < 420) return;
+    if (to !== 0 && to !== NP - 1) return;
+    if (to === cuePage) return;
+    cuePage = to; cueAt = now;
+    sfx(wordSound(stories[n - 1].word));
+  }
   function tvFullscreen() {
     var d = document, el = d.documentElement;
     try {
@@ -638,6 +708,15 @@ function initReader(n) {
     var r = $('.reader'); if (!r) return;
     tvProg = document.createElement('div'); tvProg.className = 'tvprog';
     tvBar = document.createElement('div'); tvBar.className = 'tvbar';
+    tvStrip = document.createElement('div'); tvStrip.className = 'tvstrip'; tvStrip.setAttribute('aria-label', 'صفحات العدد');
+    for (var ti = 0; ti < NP; ti++) (function (k) {
+      var th = document.createElement('button'); th.type = 'button'; th.className = 'tvth'; th.setAttribute('data-p', k);
+      var im = document.createElement('img'); im.src = P(n, k + 1); im.alt = 'صفحة ' + ar(k + 1); im.loading = 'lazy'; im.width = 31; im.height = 44;
+      th.appendChild(im);
+      th.onclick = function () { stripOn = false; goTo(k); };
+      tvStrip.appendChild(th);
+    })(ti);
+    tvRow = document.createElement('div'); tvRow.className = 'tvrow';
     tvNum = document.createElement('div'); tvNum.className = 'tvnum'; tvNum.setAttribute('aria-hidden', 'true');
     tvChips = document.createElement('div'); tvChips.className = 'tvchips';
     function mk(label, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = 'btn cream'; b.textContent = label; b.onclick = fn; tvChips.appendChild(b); return b; }
@@ -647,7 +726,8 @@ function initReader(n) {
     tvNightBtn = mk('🌙 ليلي', function () { tvNight(!document.body.classList.contains('tvnight')); });
     tvAutoBtn = mk('▶ تلقائي', function () { tvAuto(!autoOn); });
     document.body.appendChild(tvProg);
-    tvBar.appendChild(tvNum); tvBar.appendChild(tvChips); document.body.appendChild(tvBar);
+    tvRow.appendChild(tvNum); tvRow.appendChild(tvChips);
+    tvBar.appendChild(tvStrip); tvBar.appendChild(tvRow); document.body.appendChild(tvBar);
     tvHint('الأسهم أو زرار القنوات لتقليب الصفحات، OK للتالي');
   }
   function tvHint(text) {
@@ -734,6 +814,14 @@ function initReader(n) {
     if (autoOn) tvAuto(false);
     if (act === 'toggle') { e.preventDefault(); tvSet(false); return; }
     if (act === 'fs') { e.preventDefault(); tvFullscreen(); return; }
+    if (stripOn && (act === 'next' || act === 'prev' || act === 'ok' || act === 'down')) {
+      if (act === 'next') { stripIdx = Math.min(NP - 1, stripIdx + 1); tvStripPaint(active); return; }
+      if (act === 'prev') { stripIdx = Math.max(0, stripIdx - 1); tvStripPaint(active); return; }
+      if (act === 'ok') { var jump = stripIdx; stripOn = false; goTo(jump); return; }
+      stripOn = false; tvStripPaint(active); return;
+    }
+    if (act === 'up' && !zoomOn) { stripOn = !stripOn; stripIdx = active; tvStripPaint(active); return; }
+    if (act === 'down' && !zoomOn) { if (stripOn) { stripOn = false; tvStripPaint(active); } return; }
     if (act === 'ok') {
       if (interactive) return;
       e.preventDefault();
