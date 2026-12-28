@@ -1029,6 +1029,11 @@ function render() {
 /* ---------- intro overlay ---------- */
 function introOverlay() {
   if (window.__introDone) return; window.__introDone = true;
+  /* TV mode: go straight to the page, no intro on the reader. Home and normal mode keep it. */
+  try {
+    var pth = location.pathname.replace(/\/+$/, '') || '/';
+    if (/^\/story-\d+$/.test(pth) && store.get('tv', false)) return;
+  } catch (e) {}
   var ov = document.createElement('div'); ov.id = 'introov'; ov.setAttribute('dir', 'rtl');
   ov.innerHTML = '<video playsinline webkit-playsinline preload="auto"></video><button type="button" class="intro-skip">تخطّي ›</button><button type="button" class="intro-snd" hidden><span>🔊</span>اضغط للصوت</button>';
   document.body.appendChild(ov); document.documentElement.classList.add('intro-on');
