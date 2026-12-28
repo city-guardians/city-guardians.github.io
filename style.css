@@ -282,7 +282,8 @@ body.tv .tvchips { display: flex; }
 .tvchips .btn:active, .tvchips .btn:focus { opacity: 1; }
 
 /* ---------- TV focus navigation (home page, opt-in) ---------- */
-.tvhome-btn { display: none; position: fixed; right: 0; left: 0; bottom: 0; z-index: 60; min-height: 48px; height: 48px; font-size: 14px; padding: 4px 12px; opacity: 1; border-radius: 0; background: #0f0f0f; color: #fffaf0; border-top: 2px solid #333; box-shadow: none; transform: none !important; }
+.btn.tvhome-btn { display: none; position: fixed; right: 0; left: 0; bottom: 0; z-index: 60; min-height: 48px; height: 48px; font-size: 14px; padding: 4px 12px; opacity: 1; border-radius: 0; background: #0f0f0f; color: #fffaf0; border-top: 2px solid #333; box-shadow: none; transform: none !important; }
+body.hometv #kh-push { display: none !important; }
 @media (min-width: 960px) { .tvhome-btn { display: inline-flex; } }
 body.hometv .tvhome-btn { opacity: .9; }
 body.hometv .card, body.hometv .btn, body.hometv .hc, body.hometv .fchip, body.hometv .wanted { transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease, outline-color .18s ease; }
