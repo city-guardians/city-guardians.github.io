@@ -265,7 +265,7 @@ h1, h2, h3, .ttl, .lalezar { font-family: 'Lalezar', 'Cairo', sans-serif; font-w
 html.tv { overflow: hidden; background: #000; }
 body.tv { overflow: hidden; background: #000; }
 body.tv .reader { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
-body.tv .bar-top, body.tv .ctrl, body.tv .dots { display: none !important; }
+body.tv .bar-top, body.tv .ctrl, body.tv .dots, body.tv #kh-push { display: none !important; }
 body.tv .stage { padding: 0; height: 100vh; height: 100dvh; display: flex; align-items: center; justify-content: center; }
 body.tv .car { display: block; height: 100%; width: 100%; overflow: hidden; padding: 0; scroll-snap-type: none; overscroll-behavior: none; }
 body.tv .slide { display: none; flex: none; width: 100%; height: 100%; padding: 0; transform: none !important; opacity: 1; transition: none !important; }
