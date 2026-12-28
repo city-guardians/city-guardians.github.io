@@ -535,12 +535,13 @@ function readerHTML(n) {
   var end = '<section class="slide" style="--tilt:2deg"><div class="endcard long"><h2>النهاية!</h2><div class="q">' + s.q + '</div><div class="ans">' + answers + '</div><div class="fb" id="fb"></div><div id="gs"></div>' +
     (nx ? '<a class="nxt" data-go href="/story-' + nx.n + '"><img src="' + (nx.cover || P(nx.n, 1)) + '" alt="" loading="lazy"><span>القصة الجاية<br>العدد ' + ar(nx.n) + ': ' + nx.t + '</span></a><a class="btn big col" style="--c:' + nx.c + '" data-go href="/story-' + nx.n + '">القصة الجاية ⚡</a>' : '<p class="hand" style="font-size:24px">كمّلت كل المغامرات! الخارقون بيشكروك 🎉</p>') +
     '<a class="btn cream" data-go data-after="album" href="/">الفهرس</a></div></section>';
-  return '<div class="reader" style="--c:' + s.c + '"><header class="bar-top"><a class="btn cream sm" data-go href="/">الفهرس</a><h1>العدد ' + ar(n) + ': ' + s.t + '</h1><span class="counter" id="cnt">١ / ' + ar(NP) + '</span></header>' +
+  return '<div class="reader" style="--c:' + s.c + '"><header class="bar-top"><a class="btn cream sm" data-go href="/">الفهرس</a><h1>العدد ' + ar(n) + ': ' + s.t + '</h1><span class="counter" id="cnt">١ / ' + ar(NP) + '</span><button type="button" class="btn cream sm tvbtn" id="tvbtn" aria-pressed="false">وضع التلفزيون</button></header>' +
     '<div class="stage"><div class="car" id="car" tabindex="0" aria-label="صفحات القصة">' + slides + end + '</div></div>' +
     '<nav class="ctrl" aria-label="التنقل"><button type="button" class="btn cream" id="prev" aria-label="الصفحة السابقة">→</button><div class="dots" id="dots">' + Array(NP + 2).join('x').split('').map(function (_, i) { return '<button type="button" class="dot" data-d="' + i + '" aria-label="' + (i < NP ? 'صفحة ' + ar(i + 1) : 'النهاية') + '"></button>'; }).join('') + '</div><button type="button" class="btn cream" id="next" aria-label="الصفحة التالية">←</button></nav></div>';
 }
 function initReader(n) {
   var s = stories[n - 1], NP = s.pages || 6, car = $('#car'), slides = $$('.slide', car), active = 0;
+  var tvOn = false, tvBtn = $('#tvbtn'), tvNum = null, tvChips = null, tvFsBtn = null, tvExit = null;
   state.last = n; save('last');
   function set(i) {
     active = i;
@@ -550,10 +551,11 @@ function initReader(n) {
     $('#prev').disabled = i === 0; $('#next').disabled = i === NP;
     var nx = slides[i + 1]; if (nx) { var im = $('img', nx); if (im) { im.loading = 'eager'; var pre = new Image(); pre.src = im.src; } }
   }
-  function goTo(i) { i = Math.max(0, Math.min(NP, i)); slides[i].scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); set(i); }
+  function goTo(i) { i = Math.max(0, Math.min(NP, i)); if (tvOn) { set(i); tvPaint(i); tvPreload(i); return; } slides[i].scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); set(i); }
   var raf = 0;
   car.addEventListener('scroll', function () {
     cancelAnimationFrame(raf); raf = requestAnimationFrame(function () {
+      if (tvOn) return;
       var cr = car.getBoundingClientRect(), mid = cr.left + cr.width / 2, best = 0, bd = 1e9;
       slides.forEach(function (el, k) { var r = el.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = k; } });
       if (best !== active) set(best);
@@ -562,8 +564,74 @@ function initReader(n) {
   $('#prev').onclick = function () { goTo(active - 1); };
   $('#next').onclick = function () { goTo(active + 1); };
   $$('.dot').forEach(function (b) { b.onclick = function () { goTo(+b.getAttribute('data-d')); }; });
-  window.__key = function (e) { if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(active + 1); } else if (e.key === 'ArrowRight') { e.preventDefault(); goTo(active - 1); } };
+  window.__key = function (e) { if (tvOn && tvEndKey(e)) return; if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(active + 1); } else if (e.key === 'ArrowRight') { e.preventDefault(); goTo(active - 1); } };
   document.addEventListener('keydown', window.__key);
+  /* ---------- TV mode (opt-in, reader only) ---------- */
+  function tvFocus(el) { try { el.focus(); el.scrollIntoView({ block: 'nearest', behavior: 'auto' }); } catch (err) { try { el.focus(); } catch (e2) {} } }
+  function tvEndKey(e) {
+    if (active !== NP) return false;
+    var items = $$('.endcard button, .endcard a'); if (!items.length) return false;
+    var i = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); tvFocus(items[(i + 1) % items.length]); return true; }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); tvFocus(items[(i <= 0 ? items.length - 1 : i - 1)]); return true; }
+    return false;
+  }
+  function tvPreload(i) {
+    for (var k = i + 1; k <= i + 2; k++) {
+      var sl = slides[k]; if (!sl) continue;
+      var im = $('img', sl); if (!im || im.getAttribute('data-pre')) continue;
+      im.setAttribute('data-pre', '1'); im.loading = 'eager';
+      var p = new Image(); p.src = im.src;
+    }
+  }
+  function tvPaint(i) { if (tvNum) tvNum.textContent = i < NP ? ar(i + 1) + ' / ' + ar(NP) : 'النهاية'; }
+  function tvFullscreen() {
+    var d = document, el = d.documentElement;
+    try {
+      if (d.fullscreenElement || d.webkitFullscreenElement) { (d.exitFullscreen || d.webkitExitFullscreen).call(d); }
+      else if (el.requestFullscreen) { var pr = el.requestFullscreen(); if (pr && pr.catch) pr.catch(function () {}); }
+      else if (el.webkitRequestFullscreen) { el.webkitRequestFullscreen(); }
+      else if (tvFsBtn) { tvFsBtn.textContent = 'المتصفح مش بيدعم ملء الشاشة'; }
+    } catch (e) { if (tvFsBtn) tvFsBtn.textContent = 'المتصفح مش بيدعم ملء الشاشة'; }
+  }
+  function tvBuild() {
+    if (tvNum) return;
+    var r = $('.reader'); if (!r) return;
+    tvNum = document.createElement('div'); tvNum.className = 'tvnum'; tvNum.setAttribute('aria-hidden', 'true');
+    tvChips = document.createElement('div'); tvChips.className = 'tvchips';
+    tvExit = document.createElement('button'); tvExit.type = 'button'; tvExit.className = 'btn cream'; tvExit.textContent = 'وضع التلفزيون ✓';
+    tvFsBtn = document.createElement('button'); tvFsBtn.type = 'button'; tvFsBtn.className = 'btn cream'; tvFsBtn.textContent = '⛶ ملء الشاشة';
+    tvChips.appendChild(tvExit); tvChips.appendChild(tvFsBtn);
+    r.appendChild(tvNum); r.appendChild(tvChips);
+    tvExit.onclick = function () { tvSet(false); };
+    tvFsBtn.onclick = function () { tvFullscreen(); };
+  }
+  function tvSet(on) {
+    tvOn = !!on;
+    document.body.classList.toggle('tv', tvOn);
+    document.documentElement.classList.toggle('tv', tvOn);
+    if (tvBtn) tvBtn.setAttribute('aria-pressed', tvOn ? 'true' : 'false');
+    store.set('tv', tvOn);
+    if (tvOn) { tvBuild(); slides.forEach(function (sl) { var im = $('img', sl); if (im) im.loading = 'eager'; }); set(active); tvPaint(active); tvPreload(active); toTop(); }
+    else { var i = active; slides[i].scrollIntoView({ behavior: 'auto', inline: 'center', block: 'nearest' }); set(i); }
+  }
+  if (tvBtn) tvBtn.onclick = function () { tvSet(!tvOn); };
+  window.__tvkey = function (e) {
+    var k = e.key;
+    if (!tvOn) { if (k === 't' || k === 'T') { e.preventDefault(); tvSet(true); } return; }
+    if (k === 't' || k === 'T') { e.preventDefault(); tvSet(false); return; }
+    if (k === 'f' || k === 'F') { e.preventDefault(); tvFullscreen(); return; }
+    if (k === 'Enter' || e.keyCode === 13) {
+      var t = e.target;
+      if (t && t.tagName && /^(BUTTON|A|INPUT|TEXTAREA|SELECT|OPTION)$/.test(t.tagName)) return;
+      e.preventDefault();
+      if (active === NP) { var its = $$('.endcard button, .endcard a'); if (its[0]) { tvFocus(its[0]); return; } }
+      goTo(active + 1);
+    }
+  };
+  document.addEventListener('keydown', window.__tvkey);
+  if (store.get('tv', false)) tvSet(true);
+
   // quiz
   var done = state.stickers.indexOf(n) >= 0;
   function showSticker() { $('#gs').innerHTML = '<div class="got-sticker"><img src="' + H(stickerHero(s)) + '" alt=""><span>كسبت ستيكر ' + s.hname + '!</span></div>'; }
@@ -580,7 +648,7 @@ function initReader(n) {
 }
 
 /* ---------- router ---------- */
-function cleanup() { if (window.__key) { document.removeEventListener('keydown', window.__key); window.__key = null; } if (window.__vtimer) { clearInterval(window.__vtimer); window.__vtimer = null; } }
+function cleanup() { if (window.__key) { document.removeEventListener('keydown', window.__key); window.__key = null; } if (window.__tvkey) { document.removeEventListener('keydown', window.__tvkey); window.__tvkey = null; } if (window.__vtimer) { clearInterval(window.__vtimer); window.__vtimer = null; } document.body.classList.remove('tv'); document.documentElement.classList.remove('tv'); }
 function render() {
   cleanup();
   var path = location.pathname.replace(/\/+$/, '') || '/', app = $('#app'), m = /^\/story-(\d+)$/.exec(path); if (m && (+m[1] < 1 || +m[1] > stories.length)) m = null;
