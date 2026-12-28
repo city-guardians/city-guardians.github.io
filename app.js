@@ -682,7 +682,7 @@ function initReader(n) {
   function tvAuto(on) {
     autoOn = !!on;
     if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
-    if (autoOn) autoTimer = setInterval(function () { if (!tvOn) { tvAuto(false); return; } if (active >= NP) { tvAuto(false); return; } goTo(active + 1); }, 6000);
+    if (autoOn) autoTimer = setInterval(function () { if (!tvOn) { tvAuto(false); return; } if (active >= NP) { tvAuto(false); return; } goTo(active + 1); }, 11000);
     if (tvAutoBtn) tvAutoBtn.textContent = autoOn ? '⏸ التلقائي' : '▶ تلقائي';
   }
   function tvSet(on) {
