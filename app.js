@@ -692,7 +692,7 @@ function initReader(n) {
     if (!tvOn) return;
     if (Math.abs(to - from) !== 1) return;
     var now = Date.now(); if (now - cueAt < 420) return;
-    if (to !== 0 && to !== NP - 1) return;
+    if (to !== 1 && to !== NP - 1) return;
     if (to === cuePage) return;
     cuePage = to; cueAt = now;
     sfx(wordSound(stories[n - 1].word));
