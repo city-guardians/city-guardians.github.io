@@ -578,7 +578,7 @@ function readerHTML(n) {
 function initReader(n) {
   var s = stories[n - 1], NP = s.pages || 6, car = $('#car'), slides = $$('.slide', car), active = 0;
   var tvOn = false, tvBtn = $('#tvbtn'), tvNum = null, tvChips = null, tvFsBtn = null, tvExit = null;
-  var tvProg = null, tvZoomBtn = null, tvNightBtn = null, tvAutoBtn = null;
+  var tvProg = null, tvBar = null, tvZoomBtn = null, tvNightBtn = null, tvAutoBtn = null;
   var zoomOn = false, zx = 0, zy = 0, autoOn = false, autoTimer = null;
   state.last = n; save('last');
   function set(i) {
@@ -637,6 +637,7 @@ function initReader(n) {
     if (tvNum) return;
     var r = $('.reader'); if (!r) return;
     tvProg = document.createElement('div'); tvProg.className = 'tvprog';
+    tvBar = document.createElement('div'); tvBar.className = 'tvbar';
     tvNum = document.createElement('div'); tvNum.className = 'tvnum'; tvNum.setAttribute('aria-hidden', 'true');
     tvChips = document.createElement('div'); tvChips.className = 'tvchips';
     function mk(label, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = 'btn cream'; b.textContent = label; b.onclick = fn; tvChips.appendChild(b); return b; }
@@ -646,7 +647,7 @@ function initReader(n) {
     tvNightBtn = mk('🌙 ليلي', function () { tvNight(!document.body.classList.contains('tvnight')); });
     tvAutoBtn = mk('▶ تلقائي', function () { tvAuto(!autoOn); });
     document.body.appendChild(tvProg);
-    r.appendChild(tvNum); r.appendChild(tvChips);
+    tvBar.appendChild(tvNum); tvBar.appendChild(tvChips); document.body.appendChild(tvBar);
     tvHint('الأسهم أو زرار القنوات لتقليب الصفحات، OK للتالي');
   }
   function tvHint(text) {
@@ -915,7 +916,7 @@ function initHomeTV() {
 }
 
 /* ---------- router ---------- */
-function cleanup() { if (window.__key) { document.removeEventListener('keydown', window.__key); window.__key = null; } if (window.__tvkeys) { window.__tvkeys.forEach(function (r) { try { r[0].removeEventListener(r[1], tvKey, r[2]); } catch (e) {} }); window.__tvkeys = null; } if (window.__vtimer) { clearInterval(window.__vtimer); window.__vtimer = null; } if (window.__homekeys) { window.__homekeys.forEach(function (r) { try { r[0].removeEventListener(r[1], r[3], r[2]); } catch (e) {} }); window.__homekeys = null; } document.body.classList.remove('tv'); document.documentElement.classList.remove('tv'); document.body.classList.remove('hometv'); document.body.classList.remove('tvf-on'); document.body.classList.remove('tvnight'); var tp = document.querySelector('.tvprog'); if (tp && tp.parentNode) tp.parentNode.removeChild(tp); var th = document.querySelector('.tvhint'); if (th && th.parentNode) th.parentNode.removeChild(th); }
+function cleanup() { if (window.__key) { document.removeEventListener('keydown', window.__key); window.__key = null; } if (window.__tvkeys) { window.__tvkeys.forEach(function (r) { try { r[0].removeEventListener(r[1], tvKey, r[2]); } catch (e) {} }); window.__tvkeys = null; } if (window.__vtimer) { clearInterval(window.__vtimer); window.__vtimer = null; } if (window.__homekeys) { window.__homekeys.forEach(function (r) { try { r[0].removeEventListener(r[1], r[3], r[2]); } catch (e) {} }); window.__homekeys = null; } document.body.classList.remove('tv'); document.documentElement.classList.remove('tv'); document.body.classList.remove('hometv'); document.body.classList.remove('tvf-on'); document.body.classList.remove('tvnight'); var tp = document.querySelector('.tvprog'); if (tp && tp.parentNode) tp.parentNode.removeChild(tp); var tb = document.querySelector('.tvbar'); if (tb && tb.parentNode) tb.parentNode.removeChild(tb); var th = document.querySelector('.tvhint'); if (th && th.parentNode) th.parentNode.removeChild(th); }
 function render() {
   cleanup();
   var path = location.pathname.replace(/\/+$/, '') || '/', app = $('#app'), m = /^\/story-(\d+)$/.exec(path); if (m && (+m[1] < 1 || +m[1] > stories.length)) m = null;

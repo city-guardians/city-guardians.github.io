@@ -264,23 +264,25 @@ h1, h2, h3, .ttl, .lalezar { font-family: 'Lalezar', 'Cairo', sans-serif; font-w
 @media (min-width: 960px) { .tvbtn { display: inline-flex; } }
 html.tv { overflow: hidden; background: #000; }
 body.tv { overflow: hidden; background: #000; }
-body.tv .reader { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+body.tv .reader { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; padding-top: 6px; box-sizing: border-box; }
 body.tv .bar-top, body.tv .ctrl, body.tv .dots, body.tv #kh-push { display: none !important; }
-body.tv .stage { padding: 0; height: 100vh; height: 100dvh; display: flex; align-items: center; justify-content: center; }
+body.tv .stage { padding: 0; flex: none; height: calc(100vh - 68px); height: calc(100dvh - 68px); display: flex; align-items: center; justify-content: center; }
 body.tv .car { display: block; height: 100%; width: 100%; overflow: hidden; padding: 0; scroll-snap-type: none; overscroll-behavior: none; }
 body.tv .slide { display: none; flex: none; width: 100%; height: 100%; padding: 0; transform: none !important; opacity: 1; transition: none !important; }
 body.tv .slide.cur { display: flex; align-items: center; justify-content: center; }
 body.tv .slide img { width: auto; height: 100%; max-width: 100%; object-fit: contain; border: 0; box-shadow: none; background: #000; }
 body.tv .endcard { width: min(100%, 46rem); height: 100%; aspect-ratio: auto; overflow-y: auto; }
-.tvnum { display: none; position: fixed; bottom: 10px; inset-inline-end: 16px; z-index: 8; font: 900 clamp(28px, 4.2vw, 68px) 'Cairo', sans-serif; color: #fff; text-shadow: 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000; opacity: .92; pointer-events: none; }
+.tvbar { display: none; position: fixed; left: 0; right: 0; bottom: 0; height: 62px; background: #0f0f0f; border-top: 2px solid #333; z-index: 22; align-items: center; gap: 14px; padding: 0 14px; }
+body.tv .tvbar { display: flex; }
+.tvnum { display: none; flex: none; font: 900 clamp(20px, 2.4vw, 34px) 'Cairo', sans-serif; color: #fff; opacity: .95; }
 body.tv .tvnum { display: block; }
-.tvchips { display: none; position: fixed; bottom: 10px; inset-inline-start: 10px; z-index: 9; gap: 8px; }
+.tvchips { display: none; flex: 1; justify-content: flex-end; align-items: center; gap: 8px; flex-wrap: wrap; }
 body.tv .tvchips { display: flex; }
-.tvchips .btn { min-height: 34px; font-size: 13px; padding: 2px 10px; opacity: .5; box-shadow: 3px 3px 0 var(--ink); }
+.tvchips .btn { min-height: 34px; font-size: 13px; padding: 2px 10px; opacity: .75; box-shadow: 3px 3px 0 var(--ink); }
 .tvchips .btn:active, .tvchips .btn:focus { opacity: 1; }
 
 /* ---------- TV focus navigation (home page, opt-in) ---------- */
-.tvhome-btn { display: none; position: fixed; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60; min-height: 38px; font-size: 13px; padding: 4px 12px; opacity: .5; }
+.tvhome-btn { display: none; position: fixed; right: 0; left: 0; bottom: 0; z-index: 60; min-height: 48px; height: 48px; font-size: 14px; padding: 4px 12px; opacity: 1; border-radius: 0; background: #0f0f0f; color: #fffaf0; border-top: 2px solid #333; box-shadow: none; transform: none !important; }
 @media (min-width: 960px) { .tvhome-btn { display: inline-flex; } }
 body.hometv .tvhome-btn { opacity: .9; }
 body.hometv .card, body.hometv .btn, body.hometv .hc, body.hometv .fchip, body.hometv .wanted { transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease, outline-color .18s ease; }
@@ -289,9 +291,9 @@ body.hometv .tvf { transform: scale(1.07) !important; outline: 4px solid #ffcc1a
 
 /* ---------- TV extras ---------- */
 .tvchips { flex-wrap: wrap; max-width: 62vw; justify-content: flex-end; }
-.tvprog { position: fixed; top: 0; left: 0; height: 4px; width: 0; background: #ffcc1a; z-index: 40; display: none; transition: width .25s; }
+.tvprog { position: fixed; top: 0; left: 0; height: 6px; width: 0; background: #ffcc1a; z-index: 40; display: none; transition: width .25s; box-shadow: 0 0 0 1px #0f0f0f; }
 body.tv .tvprog { display: block; }
-.tvhint { position: fixed; left: 50%; transform: translateX(-50%); bottom: 62px; z-index: 70; background: rgba(27,23,18,.92); color: #fffaf0; font: 700 15px 'Cairo', sans-serif; padding: 8px 16px; border-radius: 999px; opacity: 0; transition: opacity .45s; pointer-events: none; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
+.tvhint { position: fixed; left: 14px; top: 16px; z-index: 70; background: rgba(27,23,18,.92); color: #fffaf0; font: 700 15px 'Cairo', sans-serif; padding: 8px 16px; border-radius: 999px; opacity: 0; transition: opacity .45s; pointer-events: none; white-space: nowrap; max-width: 30vw; overflow: hidden; text-overflow: ellipsis; }
 .tvhint.on { opacity: 1; }
 body.tvnight { background: #0b0b0b; }
 body.tvnight .reader { background: #0b0b0b; filter: brightness(.7) contrast(1.03); }
@@ -302,6 +304,7 @@ body.tv.zoom .car { cursor: move; }
 .tvqr-box img { width: min(48vh, 300px); height: auto; display: block; }
 .tvqr-cap { font: 700 16px 'Cairo', sans-serif; }
 
+body.hometv { padding-bottom: 56px; }
 body.hometv .cards { grid-template-columns: repeat(3, 1fr) !important; max-width: none; gap: 40px 26px; }
 body.hometv .card h3 { font-size: clamp(58px, 4.6vw, 78px); line-height: 1.16; }
 body.hometv .poster { display: none !important; }
