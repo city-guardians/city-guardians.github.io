@@ -15,15 +15,18 @@ var store = {
 };
 
 /* ---------- comic sound words ---------- */
+var WORDSND = { "استسلموا!": "whoosh", "بلوب!": "pop", "بلوووب!": "pop", "بوم!": "boom", "بووووم!": "boom", "بوووووم!": "boom", "تشاااك!": "crash", "تيك تاك! تيك تاك!": "tick", "تيك توك!": "tick", "درررااا!": "crash", "دووووينج!": "boing", "زززز!": "whoosh", "ززززز!": "whoosh", "زززززز...": "whoosh", "زوووم!": "whoosh", "زووووش!": "whoosh", "سبالااش!": "splash", "سبلاش!": "splash", "سسسسبلاش!": "splash", "فلااااش!": "splash", "فوووش!": "whoosh", "فووووش!": "whoosh", "فوووووو!": "whoosh", "كراااك!": "crash", "كرااك!": "crash", "كراش!": "crash", "كرررك!": "crash", "ماااتشووو!": "whoosh", "هاااتشووو!": "whoosh", "وووووووش!": "whoosh", "يابودج!": "pop" };
 function wordSound(w) {
   w = String(w || '');
-  if (w.indexOf('بلو') >= 0 || w.indexOf('بلوب') >= 0 || w.indexOf('يابودج') >= 0) return 'pop';
-  if (w.indexOf('بوم') >= 0) return 'boom';
-  if (w.indexOf('كراش') >= 0 || w.indexOf('كراك') >= 0 || w.indexOf('كرررك') >= 0 || w.indexOf('تشاااك') >= 0 || w.indexOf('درررااا') >= 0) return 'crash';
-  if (w.indexOf('سبلاش') >= 0 || w.indexOf('سبالااش') >= 0 || w.indexOf('فلااااش') >= 0) return 'splash';
-  if (w.indexOf('زوو') >= 0 || w.indexOf('ووووش') >= 0 || w.indexOf('فوو') >= 0 || w.indexOf('زززز') >= 0) return 'whoosh';
-  if (w.indexOf('تيك') >= 0) return 'tick';
-  if (w.indexOf('دووووينج') >= 0) return 'boing';
+  if (WORDSND[w]) return WORDSND[w];
+  var n = w.replace(/(.)\1+/g, '$1');
+  if (n.indexOf('بوم') >= 0) return 'boom';
+  if (n.indexOf('كرا') >= 0 || n.indexOf('كرش') >= 0 || n.indexOf('تشا') >= 0 || n.indexOf('درا') >= 0) return 'crash';
+  if (n.indexOf('سبل') >= 0 || n.indexOf('سبال') >= 0 || n.indexOf('فلا') >= 0) return 'splash';
+  if (n.indexOf('بلو') >= 0 || n.indexOf('بلب') >= 0) return 'pop';
+  if (n.indexOf('زوم') >= 0 || n.indexOf('وش') >= 0 || n.indexOf('زو') >= 0 || n.indexOf('زز') >= 0) return 'whoosh';
+  if (n.indexOf('تيك') >= 0 || n.indexOf('تك') >= 0) return 'tick';
+  if (n.indexOf('دوج') >= 0 || n.indexOf('وينج') >= 0) return 'boing';
   return 'whoosh';
 }
 
