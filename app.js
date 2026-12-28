@@ -709,6 +709,18 @@ function introOverlay() {
   skip.onclick = finish; v.addEventListener('ended', finish); v.addEventListener('error', finish);
   v.addEventListener('playing', function () { started = true; });
   snd.onclick = function () { v.muted = false; v.volume = 1; snd.hidden = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+  var unArm = false, unFired = false;
+  function armUnmute() {
+    if (unArm || unFired || done) return; unArm = true;
+    var types = ['keydown', 'keyup', 'click', 'touchstart', 'pointerdown'];
+    function off() { types.forEach(function (t) { window.removeEventListener(t, on, true); document.removeEventListener(t, on, true); }); }
+    function on() {
+      if (unFired) return; unFired = true; unArm = false; off();
+      if (done) return;
+      try { v.muted = false; v.volume = 1; var p2 = v.play(); if (p2 && p2.catch) p2.catch(function () {}); } catch (e) {}
+    }
+    types.forEach(function (t) { window.addEventListener(t, on, true); document.addEventListener(t, on, true); });
+  }
   setTimeout(function () { if (!started) finish(); }, 10000);
   var NCH = 8, parts = [], got = 0;
   function begin() {
@@ -718,7 +730,7 @@ function introOverlay() {
     v.src = URL.createObjectURL(new Blob([u], { type: 'video/mp4' }));
     v.muted = false; v.volume = 1;
     var p = v.play();
-    if (p && p.catch) p.catch(function () { if (done) return; v.muted = true; var q = v.play(); snd.hidden = false; if (q && q.catch) q.catch(function () { finish(); }); });
+    if (p && p.catch) p.catch(function () { if (done) return; v.muted = true; var q = v.play(); armUnmute(); if (q && q.catch) q.catch(function () { finish(); }); });
   }
   for (var k = 0; k < NCH; k++) (function (k) {
     fetch('/assets/iv/c' + k + '.txt').then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { parts[k] = t.trim(); if (++got === NCH) begin(); }).catch(finish);
