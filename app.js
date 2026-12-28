@@ -711,10 +711,10 @@ function initReader(n) {
     var r = $('.reader'); if (!r) return;
     tvProg = document.createElement('div'); tvProg.className = 'tvprog';
     tvBar = document.createElement('div'); tvBar.className = 'tvbar';
-    tvStrip = document.createElement('div'); tvStrip.className = 'tvstrip'; tvStrip.setAttribute('aria-label', 'صفحات العدد');
+    tvStrip = document.createElement('div'); tvStrip.className = 'tvstrip tvrail'; tvStrip.setAttribute('aria-label', 'صفحات العدد');
     for (var ti = 0; ti < NP; ti++) (function (k) {
       var th = document.createElement('button'); th.type = 'button'; th.className = 'tvth'; th.setAttribute('data-p', k);
-      var im = document.createElement('img'); im.src = P(n, k + 1); im.alt = 'صفحة ' + ar(k + 1); im.loading = 'lazy'; im.width = 31; im.height = 44;
+      var im = document.createElement('img'); im.src = P(n, k + 1); im.alt = 'صفحة ' + ar(k + 1); im.loading = 'lazy'; im.width = 44; im.height = 62;
       th.appendChild(im);
       th.onclick = function () { stripOn = false; goTo(k); };
       tvStrip.appendChild(th);
@@ -730,7 +730,8 @@ function initReader(n) {
     tvAutoBtn = mk('▶ تلقائي', function () { tvAuto(!autoOn); });
     document.body.appendChild(tvProg);
     tvRow.appendChild(tvNum); tvRow.appendChild(tvChips);
-    tvBar.appendChild(tvStrip); tvBar.appendChild(tvRow); document.body.appendChild(tvBar);
+    tvBar.appendChild(tvRow); document.body.appendChild(tvBar);
+    document.body.appendChild(tvStrip);
     tvHint('الأسهم أو زرار القنوات لتقليب الصفحات، OK للتالي');
   }
   function tvHint(text) {
@@ -817,9 +818,9 @@ function initReader(n) {
     if (autoOn) tvAuto(false);
     if (act === 'toggle') { e.preventDefault(); tvSet(false); return; }
     if (act === 'fs') { e.preventDefault(); tvFullscreen(); return; }
-    if (stripOn && (act === 'next' || act === 'prev' || act === 'ok' || act === 'down')) {
-      if (act === 'next') { stripIdx = Math.min(NP - 1, stripIdx + 1); tvStripPaint(active); return; }
-      if (act === 'prev') { stripIdx = Math.max(0, stripIdx - 1); tvStripPaint(active); return; }
+    if (stripOn && (act === 'next' || act === 'prev' || act === 'ok' || act === 'up' || act === 'down')) {
+      if (act === 'down') { stripIdx = Math.min(NP - 1, stripIdx + 1); tvStripPaint(active); return; }
+      if (act === 'up') { stripIdx = Math.max(0, stripIdx - 1); tvStripPaint(active); return; }
       if (act === 'ok') { var jump = stripIdx; stripOn = false; goTo(jump); return; }
       stripOn = false; tvStripPaint(active); return;
     }
