@@ -824,8 +824,7 @@ function initReader(n) {
       if (act === 'ok') { var jump = stripIdx; stripOn = false; goTo(jump); return; }
       stripOn = false; tvStripPaint(active); return;
     }
-    if (act === 'up' && !zoomOn) { stripOn = !stripOn; stripIdx = active; tvStripPaint(active); return; }
-    if (act === 'down' && !zoomOn) { if (stripOn) { stripOn = false; tvStripPaint(active); } return; }
+    if ((act === 'up' || act === 'down') && !zoomOn) { stripOn = true; stripIdx = active; tvStripPaint(active); return; }
     if (act === 'ok') {
       if (interactive) return;
       e.preventDefault();
